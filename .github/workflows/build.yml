@@ -78,6 +78,13 @@ jobs:
         mixkey: 'ponwrt-an7581-xg040gmd-mainrouter'
         prefix: ${{ github.workspace }}/openwrt
 
+    - name: Load pinned feeds
+      run: |
+        if [ -e feeds.conf.default ]; then
+          cp -f feeds.conf.default openwrt/feeds.conf.default
+          echo "using repo feeds.conf.default (pinned to snapshot-20261219 commits)"
+        fi
+
     - name: Update feeds
       run: |
         cd openwrt
