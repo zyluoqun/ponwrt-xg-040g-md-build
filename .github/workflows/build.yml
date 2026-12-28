@@ -87,6 +87,11 @@ jobs:
           cp -f feeds.conf.default openwrt/feeds.conf.default
           echo "using repo feeds.conf.default (pinned to snapshot-20261219 commits)"
         fi
+        if [ -d files ]; then
+          mkdir -p openwrt/files
+          cp -a files/. openwrt/files/
+          echo "custom files/ overlay added (default LAN IP 192.168.0.1)"
+        fi
 
     - name: Update feeds
       run: |

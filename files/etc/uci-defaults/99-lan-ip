@@ -1,0 +1,7 @@
+#!/bin/sh
+# Default LAN management IP -> 192.168.0.1 (user preference, set 2026-12-28).
+# Runs once on first boot after config_generate; keeps the /24 prefix.
+uci -q delete network.lan.ipaddr
+uci add_list network.lan.ipaddr='192.168.0.1/24'
+uci commit network
+exit 0
