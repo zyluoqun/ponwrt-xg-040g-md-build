@@ -9,6 +9,9 @@ on:
         required: false
         default: 'c2dec6dfb81255ba739eec13f186573318316fb8'
 
+permissions:
+  contents: write
+
 env:
   REPO_URL: https://github.com/pbs05/ponwrt.git
   REPO_BRANCH: master
